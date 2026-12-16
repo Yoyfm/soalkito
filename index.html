@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoalKito — Pembuat Soal Ujian SD & SMP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="logo">📝</span>
+      <div>
+        <h1>SoalKito</h1>
+        <small>Pembuat Soal Ujian SD &amp; SMP</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btnRiwayat" class="btn ghost">🕘 Riwayat</button>
+      <button type="button" id="btnPrint" class="btn ghost">🖨️ Cetak / PDF</button>
+      <button type="button" id="btnWord" class="btn accent">📄 Unduh Word</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ================= PANEL PENGATURAN ================= -->
+    <aside class="panel no-print">
+      <form id="form" autocomplete="off">
+        <section class="card">
+          <h2>🎓 Kurikulum &amp; Kelas</h2>
+          <div class="row2">
+            <label>Kurikulum
+              <select id="kurikulum">
+                <option value="Merdeka">Kurikulum Merdeka</option>
+                <option value="K13">Kurikulum 2013</option>
+              </select>
+            </label>
+            <label>Jenjang
+              <select id="jenjang">
+                <option value="SD">SD / MI</option>
+                <option value="SMP">SMP / MTs</option>
+              </select>
+            </label>
+          </div>
+          <div class="row2">
+            <label>Kelas <select id="kelas"></select></label>
+            <label>Semester
+              <select id="semester"><option>Ganjil</option><option>Genap</option></select>
+            </label>
+          </div>
+          <label>Mata Pelajaran <select id="mapel"></select></label>
+          <input id="mapelLain" class="hidden" placeholder="Tulis nama mapel...">
+          <div id="mapelHint" class="hint-chip"></div>
+        </section>
+
+        <section class="card">
+          <h2>🏫 Identitas Ujian</h2>
+          <label>Jenis Ujian <select id="jenis"></select></label>
+          <label>Nama Sekolah <input id="sekolah" value="SD Negeri 172/III Pesisir Bukit"></label>
+          <div class="row2">
+            <label>Tahun Pelajaran <input id="tahun" value="2026/2027"></label>
+            <label>Waktu (menit) <input type="number" id="waktu" value="90" min="5" max="300"></label>
+          </div>
+          <label>Hari / Tanggal Ujian <input type="date" id="tanggal"></label>
+          <label>Logo Sekolah (opsional)
+            <span class="file-row">
+              <input type="file" id="logoFile" accept="image/*">
+              <button type="button" id="logoHapus" class="btn mini ghost">Hapus</button>
+            </span>
+          </label>
+          <details>
+            <summary>✍️ Penandatangan (kisi-kisi &amp; kunci)</summary>
+            <label>Tempat (kota/desa) <input id="tempat" placeholder="mis. Pesisir Bukit"></label>
+            <div class="row2">
+              <label>Guru Mapel <input id="guru"></label>
+              <label>NIP Guru <input id="nipGuru"></label>
+            </div>
+            <div class="row2">
+              <label>Kepala Sekolah <input id="kepsek"></label>
+              <label>NIP Kepsek <input id="nipKepsek"></label>
+            </div>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2>🧩 Jumlah &amp; Bentuk Soal</h2>
+          <div class="row3">
+            <label>Pilihan Ganda <input type="number" id="nPg" value="20" min="0" max="80"></label>
+            <label>Benar/Salah <input type="number" id="nBs" value="0" min="0" max="30"></label>
+            <label>Menjodohkan <input type="number" id="nJd" value="0" min="0" max="10"></label>
+          </div>
+          <div class="row3">
+            <label>Isian <input type="number" id="nIsian" value="5" min="0" max="30"></label>
+            <label>Uraian <input type="number" id="nUraian" value="5" min="0" max="20"></label>
+            <label>Total <output id="nTotal" class="total">30</output></label>
+          </div>
+          <details>
+            <summary>⚖️ Bobot skor per soal</summary>
+            <div class="row3">
+              <label>PG <input type="number" id="bPg" value="1" min="0" step="0.5"></label>
+              <label>B/S <input type="number" id="bBs" value="1" min="0" step="0.5"></label>
+              <label>Jodoh <input type="number" id="bJd" value="1" min="0" step="0.5"></label>
+            </div>
+            <div class="row3">
+              <label>Isian <input type="number" id="bIsian" value="2" min="0" step="0.5"></label>
+              <label>Uraian <input type="number" id="bUraian" value="4" min="0" step="0.5"></label>
+              <span></span>
+            </div>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2>🧠 Materi &amp; Level Kognitif</h2>
+          <div class="materi-head">
+            <span>Materi dari bank soal</span>
+            <span class="materi-tools"><button type="button" id="mAll" class="link">semua</button> · <button type="button" id="mNone" class="link">kosongkan</button></span>
+          </div>
+          <div id="materiList" class="materi-list"></div>
+          <label>Materi tambahan / khusus AI <input id="topik" placeholder="mis. Ekosistem sawah, Teks prosedur..."></label>
+          <div class="row2">
+            <label>Tingkat Kesulitan
+              <select id="kesulitan">
+                <option value="campuran">Campuran</option>
+                <option value="mudah">Mudah</option>
+                <option value="sedang">Sedang</option>
+                <option value="sulit">Sulit</option>
+              </select>
+            </label>
+            <label>Urutan Soal
+              <select id="urutan">
+                <option value="naik">Mudah → Sulit</option>
+                <option value="acak">Acak</option>
+              </select>
+            </label>
+          </div>
+          <label>Komposisi Level Kognitif
+            <select id="komposisi">
+              <option value="seimbang">Seimbang — LOTS 30% · MOTS 40% · HOTS 30%</option>
+              <option value="lots">Dasar — LOTS 50% · MOTS 40% · HOTS 10%</option>
+              <option value="hots">Dominan HOTS — LOTS 20% · MOTS 30% · HOTS 50%</option>
+            </select>
+          </label>
+          <p class="mini-note">LOTS = C1–C2 (mengingat, memahami) · MOTS = C3 (menerapkan) · HOTS = C4–C6 (menganalisis, mengevaluasi, mencipta)</p>
+        </section>
+
+        <section class="card">
+          <h2>⚙️ Sumber Soal</h2>
+          <div class="seg">
+            <label><input type="radio" name="sumber" value="bank" checked><span>📚 Bank Soal<br><small>offline &amp; gratis</small></span></label>
+            <label><input type="radio" name="sumber" value="ai"><span>✨ AI Gemini<br><small>butuh API key</small></span></label>
+          </div>
+          <div id="aiBox" class="ai-box hidden">
+            <label>Gemini API Key <input id="apiKey" type="password" placeholder="AIza... atau AQ...."></label>
+            <label>Model <input id="model" value="gemini-3.5-flash-lite" list="modelPresets">
+              <datalist id="modelPresets">
+                <option value="gemini-3.5-flash-lite">
+                <option value="gemini-3-flash-preview">
+                <option value="gemini-3.5-flash">
+              </datalist>
+            </label>
+            <small>Ambil gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (tanpa billing). Key hanya disimpan di browser ini.</small>
+          </div>
+        </section>
+
+        <div class="sticky-actions">
+          <button type="submit" class="btn primary big" id="btnGen">⚡ Buat Soal</button>
+          <div class="row2">
+            <button type="button" class="btn ghost" id="btnPaket">🔀 Acak Urutan</button>
+            <button type="button" class="btn ghost" id="btnManual">➕ Soal Manual</button>
+          </div>
+          <div id="status" class="status"></div>
+        </div>
+      </form>
+      <p class="credit">SoalKito · Create by : Yfm</p>
+    </aside>
+
+    <!-- ================= PREVIEW ================= -->
+    <section class="preview">
+      <div class="tabs no-print">
+        <button type="button" class="tab active" data-tab="soal">📄 Lembar Soal</button>
+        <button type="button" class="tab" data-tab="kunci">🔑 Kunci &amp; Skor</button>
+        <button type="button" class="tab" data-tab="kisi">📊 Kisi-kisi</button>
+        <button type="button" class="tab" data-tab="ljk">🅰️ Lembar Jawaban</button>
+      </div>
+      <div class="hint no-print" id="tabHint">💡 Klik teks soal untuk mengedit langsung · klik label <b>C1–C6</b> untuk mengubah level kognitif</div>
+      <div id="paper-soal" class="paper" data-tab="soal"></div>
+      <div id="paper-kunci" class="paper hidden" data-tab="kunci"></div>
+      <div id="paper-kisi" class="paper landscape hidden" data-tab="kisi"></div>
+      <div id="paper-ljk" class="paper hidden" data-tab="ljk"></div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modal" class="modal hidden no-print">
+    <div class="modal-box">
+      <button type="button" class="modal-x" data-close>✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toast" class="no-print"></div>
+
+  <script src="js/bank-sd.js"></script>
+  <script src="js/bank-smp.js"></script>
+  <script src="js/math.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
